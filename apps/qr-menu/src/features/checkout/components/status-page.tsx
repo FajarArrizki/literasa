@@ -24,6 +24,7 @@ import { motion } from "../motion";
 import { useDocumentTitle } from "../use-document-title";
 import { usePageToast } from "./page-toast";
 import { SummaryRows } from "./summary";
+import { QrisPay } from "./qris-pay";
 import { CafeMark } from "@/components/cafe-mark";
 import { siteConfig } from "@starter/shared/site";
 
@@ -224,22 +225,43 @@ export function StatusPage() {
                   />
                 </>
               ) : (
-                STEPS.map((s, i) => (
+                <>
+                  {STEPS.map((s, i) => (
+                    <StepRow
+                      key={s.label}
+                      step={s}
+                      state={
+                        i < view.idx
+                          ? "done"
+                          : i === view.idx
+                            ? i === STEPS.length - 1
+                              ? "done"
+                              : "current"
+                            : "todo"
+                      }
+                      time={i <= view.idx ? view.times[i] : null}
+                    />
+                  ))}
                   <StepRow
-                    key={s.label}
-                    step={s}
-                    state={
-                      i < view.idx
-                        ? "done"
-                        : i === view.idx
-                          ? i === STEPS.length - 1
-                            ? "done"
-                            : "current"
-                          : "todo"
+                    step={
+                      view.paid
+                        ? {
+                            icon: "💳",
+                            label: "Pembayaran lunas",
+                            desc: "Terima kasih, pembayaranmu sudah diterima",
+                          }
+                        : {
+                            icon: "💳",
+                            label: "Bayar di kasir",
+                            desc: "Tunai atau non-tunai di kasir, atau pakai QRIS",
+                          }
                     }
-                    time={i <= view.idx ? view.times[i] : null}
+                    state={
+                      view.paid ? "done" : view.idx >= 3 ? "current" : "todo"
+                    }
+                    time={o.timeline.paidAt}
                   />
-                ))
+                </>
               )}
             </ol>
 
@@ -331,12 +353,16 @@ export function StatusPage() {
                     <Receipt aria-hidden="true" style={{ fontSize: 18 }} />
                     <span>
                       Sebutkan nomor pesanan <strong>{o.code}</strong> saat
-                      membayar di kasir, tunai atau non-tunai.
+                      membayar di kasir, atau bayar pakai QRIS di bawah.
                     </span>
                   </>
                 )}
               </div>
             </section>
+
+            {!view.paid && !view.cancelled && (
+              <QrisPay key={o.code} code={o.code} total={o.totalAmount} />
+            )}
 
             <div
               className="pc-sync"
@@ -390,7 +416,7 @@ export function StatusPage() {
         )}
 
         <p className="pc-foot">
-          Pembayaran tunai atau non-tunai dilakukan di kasir.
+          Bayar tunai atau non-tunai di kasir, atau pakai QRIS setelah memesan.
           <br />
           <br />
           Didukung oleh <strong>{siteConfig.name}</strong>

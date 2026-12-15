@@ -38,6 +38,7 @@ import { ReceiptPaper, usePrint } from "@/components/fnb/receipt";
 import { usePayOrder, useTodayOrders } from "@/features/orders/hooks";
 import { useSettings } from "@/features/settings/hooks";
 import { useNow } from "@/lib/use-now";
+import { QrisDemo } from "./qris-demo";
 
 // Port of design/src/pages/kasir-bayar.page.html: pick an unpaid order,
 // take cash / non-cash payment, then show (and print) the receipt.
@@ -390,15 +391,26 @@ export function Payment({
                   </label>
                 ))}
               </fieldset>
-              <div className="l-staf-alert" data-tone="neutral">
-                <Info aria-hidden="true" />
-                <span>
-                  Pastikan pembayaran berhasil di mesin EDC atau aplikasi
-                  sebelum menekan konfirmasi.
-                </span>
-              </div>
+              {pay.method === "NON_CASH" && pay.channel === "QRIS" ? (
+                <QrisDemo
+                  key={o.code}
+                  orderCode={o.code}
+                  total={t.total}
+                  pending={payOrder.isPending}
+                  onPaid={() => void confirmPay()}
+                />
+              ) : (
+                <div className="l-staf-alert" data-tone="neutral">
+                  <Info aria-hidden="true" />
+                  <span>
+                    Pastikan pembayaran berhasil di mesin EDC atau aplikasi
+                    sebelum menekan konfirmasi.
+                  </span>
+                </div>
+              )}
             </div>
             <button
+              hidden={pay.method === "NON_CASH" && pay.channel === "QRIS"}
               className="l-staf-btn b-confirm"
               data-variant="primary"
               data-block

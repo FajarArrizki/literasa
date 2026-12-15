@@ -108,6 +108,7 @@ function toStaffDto(row: OrderRow, items: OrderItemDto[]): StaffOrderDto {
       acceptedAt: iso(row.acceptedAt),
       readyAt: iso(row.readyAt),
       deliveredAt: iso(row.deliveredAt),
+      paidAt: iso(row.paidAt),
       completedAt: row.status === "SELESAI" ? iso(row.completedAt) : null,
       cancelledAt: row.status === "DIBATALKAN" ? iso(row.completedAt) : null,
     },

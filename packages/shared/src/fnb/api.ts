@@ -45,6 +45,7 @@ export type OrderTimelineDto = {
   acceptedAt: string | null;
   readyAt: string | null;
   deliveredAt: string | null;
+  paidAt: string | null;
   completedAt: string | null;
   cancelledAt: string | null;
 };

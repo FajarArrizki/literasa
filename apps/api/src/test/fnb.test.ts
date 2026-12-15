@@ -269,6 +269,7 @@ describe("QR order to cashier board", () => {
     expect(tracked.status).toBe("SELESAI");
     expect(tracked.timeline.acceptedAt).not.toBeNull();
     expect(tracked.timeline.deliveredAt).not.toBeNull();
+    expect(tracked.timeline.paidAt).not.toBeNull();
 
     // It now counts in today's sales report and transactions.
     const report = (

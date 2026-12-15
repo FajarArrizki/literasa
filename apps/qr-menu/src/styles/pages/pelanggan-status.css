@@ -389,6 +389,67 @@
   }
 
   /* ---------- Catatan sinkronisasi ---------- */
+  /* ---------- QRIS demo (simulated, not a real payment) ---------- */
+  .pc-qris {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    margin: 14px var(--space-4) 0;
+    padding: var(--space-4);
+    border: var(--border-hairline) solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    text-align: center;
+  }
+  .pc-qris-head {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+  }
+  .pc-qris-head h2 {
+    margin: 0;
+    font: 600 var(--text-body-md) / 1.3 var(--font-ui);
+  }
+  .pc-qris-code {
+    display: grid;
+    place-items: center;
+    width: 216px;
+    height: 216px;
+    padding: var(--space-2);
+    border: var(--border-hairline) solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: #ffffff;
+  }
+  .pc-qris-code svg:not(.lucide) {
+    width: 100%;
+    height: 100%;
+  }
+  .pc-qris-expired {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-body-sm);
+  }
+  .pc-qris-expired svg {
+    font-size: 28px;
+  }
+  .pc-qris-amount {
+    font: 600 24px / 1.1 var(--font-ui);
+    font-variant-numeric: tabular-nums;
+  }
+  .pc-qris-meta,
+  .pc-qris-hint {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-body-sm);
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+  .pc-qris-hint {
+    max-width: 30ch;
+  }
+
   .pc-sync {
     display: flex;
     align-items: flex-start;
